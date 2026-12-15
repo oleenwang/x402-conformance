@@ -1,0 +1,14 @@
+These files are the pre-existing contents of oleenwang/x402-conformance as of
+2026-12-15 (the earlier Python prototype: a composite `action.yml` that called
+`x402check.py` with Python 3, plus `tests/test_checks.py`).
+
+They are preserved here because the v1 release of this repository now points at
+the pure Node.js implementation (the Action runner has Node 20 preinstalled;
+requiring Python on the runner was the reason for the rewrite).
+
+  action.yml.composite-python   the old composite action definition
+  x402check.py                   the old checker (24 KB)
+  test_checks.py                 the old test suite
+  README.md                      the old README
+
+Nothing in this directory is used by the Action.

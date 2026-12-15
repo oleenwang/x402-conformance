@@ -1,0 +1,127 @@
+name: 'x402 v2 Conformance Check'
+description: 'Audit an x402 v2 endpoint with 14 protocol checks, write SARIF for GitHub Code Scanning, and gate the job on the result.'
+author: 'oleenwang'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  endpoint:
+    description: 'Paid x402 endpoint URL to probe with one unpaid request.'
+    required: true
+  method:
+    description: 'HTTP method: auto (GET, then POST), GET, POST, PUT or HEAD.'
+    required: false
+    default: 'auto'
+  fail-on:
+    description: 'Lowest severity that fails the job: critical, medium or any.'
+    required: false
+    default: 'critical'
+  sarif-file:
+    description: 'Path to write the SARIF 2.1.0 report to.'
+    required: false
+    default: 'x402-conformance.sarif'
+  comment:
+    description: 'Write a Markdown summary into $GITHUB_STEP_SUMMARY.'
+    required: false
+    default: 'true'
+  upload-sarif:
+    description: 'Upload the SARIF report to GitHub Code Scanning (requires security-events: write). The check itself runs without it.'
+    required: false
+    default: 'true'
+
+outputs:
+  grade:
+    description: 'Conformance grade: A, B, C or unknown.'
+    value: ${{ steps.check.outputs.grade }}
+  passed:
+    description: 'Number of applicable checks that passed.'
+    value: ${{ steps.check.outputs.passed }}
+  total:
+    description: 'Number of applicable checks (13 or 14; eip712_domain_extra is N/A when the endpoint offers no EVM route).'
+    value: ${{ steps.check.outputs.total }}
+  failed-checks:
+    description: 'Comma-separated ids of the failed checks.'
+    value: ${{ steps.check.outputs.failed_checks }}
+  severity:
+    description: 'pass, medium, critical or error.'
+    value: ${{ steps.check.outputs.severity }}
+  sarif-file:
+    description: 'Path of the SARIF report that was written.'
+    value: ${{ inputs.sarif-file }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Validate inputs
+      shell: bash
+      env:
+        X402_METHOD: ${{ inputs.method }}
+        X402_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -euo pipefail
+        case "$X402_METHOD" in
+          auto|GET|POST|PUT|HEAD) ;;
+          *) echo "::error::method must be one of: auto, GET, POST, PUT, HEAD"; exit 2 ;;
+        esac
+        case "$X402_FAIL_ON" in
+          critical|medium|any) ;;
+          *) echo "::error::fail-on must be one of: critical, medium, any"; exit 2 ;;
+        esac
+
+    - name: Run x402 conformance checks
+      id: check
+      shell: bash
+      env:
+        X402_ENDPOINT: ${{ inputs.endpoint }}
+        X402_METHOD: ${{ inputs.method }}
+        X402_FAIL_ON: ${{ inputs.fail-on }}
+        X402_SARIF: ${{ inputs.sarif-file }}
+        X402_COMMENT: ${{ inputs.comment }}
+        X402_RESULT: ${{ runner.temp }}/x402-conformance-result.json
+      run: |
+        set -uo pipefail
+        args=(
+          "$X402_ENDPOINT"
+          --method "$X402_METHOD"
+          --fail-on "$X402_FAIL_ON"
+          --sarif "$X402_SARIF"
+          --json "$X402_RESULT"
+        )
+        if [ "$X402_COMMENT" = "true" ]; then
+          args+=(--summary-file "$GITHUB_STEP_SUMMARY")
+        fi
+        python3 "$GITHUB_ACTION_PATH/x402check.py" "${args[@]}"
+        rc=$?
+        python3 - "$X402_RESULT" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        try:
+            with open(sys.argv[1], encoding="utf-8") as fh:
+                r = json.load(fh)
+        except Exception:
+            print("grade=unknown")
+            print("passed=0")
+            print("total=0")
+            print("failed_checks=")
+            print("severity=error")
+            raise SystemExit(0)
+
+        def esc(v):
+            return str(v).replace("\n", " ").replace("%", "%25").replace("\r", "%0D")
+
+        failed = r.get("failed") or []
+        print("grade=" + esc(r.get("grade", "unknown")))
+        print("passed=" + esc(r.get("passed", 0)))
+        print("total=" + esc(r.get("total", 0)))
+        print("failed_checks=" + esc(",".join(failed)))
+        print("severity=" + esc(r.get("severity", "error")))
+        PY
+        exit "$rc"
+
+    - name: Upload SARIF to GitHub Code Scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' && hashFiles(inputs.sarif-file) != '' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: x402-conformance

@@ -1,5 +1,5 @@
 # sha256 manifest - x402-conformance v1
-# generated on 2026-12-16T07:54:48+08:00
+# generated on 2026-12-16T07:55:25+08:00
 # excludes .git/, .verify/ and this manifest
 
 ae30d1a87c218a6f6453a79e9bb4aae7c1f69b27acf6d3c598d80a0c4d133a47  action.yml
@@ -25,7 +25,7 @@ b7daf87d1a406b37ca540498b3ff61e8f817ba672d0a890df024760c9bcd0735  legacy-python/
 49c031feb4861ecc0fcd253c7884ca069831f8ee4de4654a062801df251fbaba  LICENSE
 4f758d654105d90a00be352c6fb574a62fa1727c8c72f52be405bee17adacc06  .make_release.js
 76e78b49a5c57559ceb7623b4b0f0477a21d79ff8d53aa5d2d61cc72c205779c  package.json
-94aca015bb38b9d1d3f57248108eb3fe16bad4138f32b1646163b77e8bce3bb3  publish.sh
+cebdac719731decc1a77bd50381140713545e60b667a6988f626d446a716f917  publish.sh
 0e9124e599a0c2e5bab3786ae62b13d43422c41d11dbd1d6f541ca4eaa66fed2  README.md
 390b65726f44575ddfe269fba6f8e2c04b78c717c6ce286674cf806c57f15aa9  .release-notes.md
 cbfbeb039b8f483fd47a4d1234cb195c15b408c2b985f26937aa7fac1b5e8267  submit-awesome-list-pr.sh

@@ -82,6 +82,19 @@ git_auth() {
     -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${BASIC}" "$@"
 }
 
+# This machine's global git config rewrites https://github.com/ to
+# https://gh-proxy.com/https://github.com/ (a pull-through mirror).  That mirror
+# does not accept the Authorization header, so an authenticated push through it
+# fails with "could not read Username".  Publish straight to github.com instead,
+# keeping only the commit identity from the global config.
+GIT_CONFIG_GLOBAL="${TMP_DIR}/gitconfig"
+{
+  echo "[user]"
+  echo "    name = $(git config --global user.name 2>/dev/null || echo 'WANG QI')"
+  echo "    email = $(git config --global user.email 2>/dev/null || echo 'oleenwang@users.noreply.github.com')"
+} > "${GIT_CONFIG_GLOBAL}"
+export GIT_CONFIG_GLOBAL
+
 echo "==> fetching remote main"
 if git_auth fetch -q origin main; then
   REMOTE_MAIN_SHA="$(git rev-parse origin/main)"

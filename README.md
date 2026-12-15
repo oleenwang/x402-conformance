@@ -221,6 +221,13 @@ The 402 challenge carries the price and recipient, and
 [`/.well-known/x402`](https://47.85.56.25.sslip.io/.well-known/x402) lists the
 paid resources.
 
+## Repository history
+
+`v1` was first published as a Python prototype (a composite action calling
+`x402check.py` with Python 3). The action you install today is the pure
+Node.js rewrite; the prototype's source is kept under
+[`legacy-python/`](legacy-python) for reference and is not used by the action.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

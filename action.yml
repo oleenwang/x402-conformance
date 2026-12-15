@@ -121,6 +121,11 @@ runs:
 
     - name: Upload SARIF to GitHub Code Scanning
       if: ${{ always() && inputs.upload-sarif == 'true' && hashFiles(inputs.sarif-file) != '' }}
+      # A repo whose GITHUB_TOKEN is read-only (the default for repos created
+      # after Feb 2023) cannot upload to Code Scanning. That is a missing
+      # optional permission, not a conformance failure: keep the job verdict
+      # driven by the check step, and report the upload error as a warning.
+      continue-on-error: true
       uses: github/codeql-action/upload-sarif@v3
       with:
         sarif_file: ${{ inputs.sarif-file }}

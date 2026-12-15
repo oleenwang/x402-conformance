@@ -11,6 +11,10 @@ A zero-dependency conformance checker for **x402 v2** endpoints: one unpaid requ
 
 No `pip install`. No API key. No wallet. The checker never signs or pays anything — it reads the 402 challenge exactly the way a strict x402 v2 client reads it, and tells you which field that client would choke on.
 
+That snippet runs the check on every push. To also get the SARIF report as a Code Scanning alert,
+add `permissions: security-events: write` to the job (see [Quick start](#quick-start)); without it
+the check still runs and still gates the exit code, only the upload is skipped with a warning.
+
 ## Quick start
 
 ### As a GitHub Action

@@ -1,0 +1,41 @@
+{
+  "ok": false,
+  "requestId": "req_fixture_good",
+  "x402Version": 2,
+  "error": "Payment required to access this resource",
+  "code": "payment_required",
+  "message": "Payment required to access this resource",
+  "resource": {
+    "url": "https://example.com/v1/thing",
+    "description": "A fixture endpoint used by the x402 conformance test suite.",
+    "mimeType": "application/json",
+    "serviceName": "fixture"
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "20000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+      "payTo": "0x7D3142475b7f1E59908f44990267bA06aBEB7B8D",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    }
+  ],
+  "extensions": {
+    "bazaar": {
+      "info": {
+        "input": {
+          "type": "http",
+          "method": "POST"
+        },
+        "output": {
+          "type": "json"
+        }
+      }
+    }
+  }
+}

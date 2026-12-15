@@ -1,0 +1,23 @@
+{
+  "ok": false,
+  "requestId": "req_fixture_stale",
+  "x402Version": 1,
+  "error": "Payment required to access this resource",
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "20000",
+      "resource": "https://example.com/v1/thing",
+      "description": "d",
+      "mimeType": "application/json",
+      "payTo": "0x7D3142475b7f1E59908f44990267bA06aBEB7B8D",
+      "maxTimeoutSeconds": 60,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    }
+  ]
+}

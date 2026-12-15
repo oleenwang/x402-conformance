@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # The offline suite is the hard gate: it verifies the 14 checks against
+  # captured challenges, so a broken checker can never merge.
+  #
+  # It covers both directions: a conformant challenge passes all 14 checks, a
+  # challenge with pricing metadata inside `extra` fails `eip712_domain_extra`
+  # and the action exits 1. No network is involved.
+  test:
+    name: unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: syntax check
+        run: |
+          for f in index.js lib/*.js bin/*.js test/*.js; do
+            node --check "$f"
+          done
+      - name: conformance suite
+        run: node test/run-tests.js
+      - name: action entry-point smoke test
+        # Emulates the runner: INPUT_* env vars, GITHUB_OUTPUT, exit codes.
+        # Local fixture server, so no third-party host is contacted.
+        run: node test/smoke-action.js
+
+  # Live proof: the action runs against a real, public x402 v2 endpoint and
+  # every one of the 14 checks passes.
+  #
+  # The target is our own public endpoint (the same one the README points at),
+  # not a third-party host: this job runs on every push and pull request, and
+  # a CI job is not a licence to poll someone else's server. The gate is
+  # `critical`, so the build goes red if our own endpoint ever stops speaking
+  # conformant x402 v2.
+  live:
+    name: live check (own public endpoint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: run the action against our own public x402 endpoint
+        id: conformance
+        uses: ./
+        with:
+          endpoint: 'https://47.85.56.25.sslip.io/v1/text/extract'
+          method: POST
+          fail-on: critical
+          format: table
+      - name: show the result summary
+        run: |
+          echo "verdict: ${{ steps.conformance.outputs.verdict }}"
+          echo "passed: ${{ steps.conformance.outputs.passed }}"
+          echo '${{ steps.conformance.outputs.result }}'

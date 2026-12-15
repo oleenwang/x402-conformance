@@ -1,0 +1,30 @@
+name: x402 conformance (PR gate + SARIF)
+
+# A stricter setup: every paid route is checked, medium findings fail the
+# build, and the report is uploaded to GitHub Code Scanning so the failures
+# show up inline on the pull request.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: oleenwang/x402-conformance@v1
+        with:
+          endpoint: 'https://api.example.com/v1/report,https://api.example.com/v1/extract'
+          method: POST
+          body: '{}'
+          fail-on: medium
+          format: table
+          sarif-output: 'x402-conformance.sarif'
+
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: 'x402-conformance.sarif'

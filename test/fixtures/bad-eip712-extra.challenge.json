@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "x402Version": 2,
+  "error": "Payment required",
+  "resource": {
+    "url": "https://example.com/api/pulse",
+    "description": "d",
+    "mimeType": "application/json"
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "2000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+      "payTo": "0x5b32c973596078a967562ca652761404f19be0e9",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "1879",
+      "asset": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "payTo": "0x5b32c973596078a967562ca652761404f19be0e9",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "EURC",
+        "version": "2",
+        "eurUsdRate": "1.0754",
+        "rateDate": "2026-12-14",
+        "rateSource": "ECB",
+        "buffer": "1.01",
+        "pricing": "EURC amount = ..."
+      }
+    }
+  ],
+  "extensions": {
+    "bazaar": {
+      "info": {}
+    }
+  }
+}

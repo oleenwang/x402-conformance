@@ -1,0 +1,50 @@
+name: 'x402 conformance check'
+description: 'Check an x402 v2 endpoint 402 challenge: 14 conformance checks, table/JSON/SARIF output, pure Node.'
+author: 'WANG QI (oleenwang)'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  endpoint:
+    description: 'URL of the x402 endpoint to check. Comma-separated for several endpoints.'
+    required: true
+  method:
+    description: 'HTTP method used for the unpaid request.'
+    required: false
+    default: 'POST'
+  body:
+    description: 'JSON request body sent with the unpaid request.'
+    required: false
+    default: ''
+  fail-on:
+    description: 'Severity that fails the job: critical | medium | never.'
+    required: false
+    default: 'critical'
+  format:
+    description: 'Report format: table | json | sarif.'
+    required: false
+    default: 'table'
+  timeout:
+    description: 'Per-request timeout in seconds.'
+    required: false
+    default: '30'
+  sarif-output:
+    description: 'Path to write the SARIF report to (always written when set).'
+    required: false
+    default: ''
+
+outputs:
+  result:
+    description: 'JSON summary of every check, per endpoint.'
+  verdict:
+    description: 'pass | warn | fail for each endpoint.'
+  passed:
+    description: 'true when every endpoint passes the fail-on threshold.'
+  sarif:
+    description: 'Path of the written SARIF file (empty unless sarif-output was set).'
+
+runs:
+  using: 'node20'
+  main: 'index.js'

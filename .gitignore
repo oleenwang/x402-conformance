@@ -1,0 +1,7 @@
+node_modules/
+*.sarif
+x402-conformance.sarif
+.DS_Store
+
+# local verification evidence
+.verify/

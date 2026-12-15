@@ -1,0 +1,60 @@
+{
+  "x402Version": 2,
+  "error": "Payment required",
+  "resource": {
+    "url": "https://api.example.com/v1/chain-telemetry",
+    "description": "Chain telemetry for a list of addresses.",
+    "mimeType": "application/json"
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "5000",
+      "asset": "0x000000000000000000000000000000000000bEEF",
+      "payTo": "0x000000000000000000000000000000000000dEaD",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:137",
+      "amount": "5000",
+      "asset": "0x000000000000000000000000000000000000bEEF",
+      "payTo": "0x000000000000000000000000000000000000dEaD",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:42161",
+      "amount": "5000",
+      "asset": "0x000000000000000000000000000000000000bEEF",
+      "payTo": "0x000000000000000000000000000000000000dEaD",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:137",
+      "amount": "750000",
+      "asset": "0x000000000000000000000000000000000000bEEF",
+      "payTo": "0x000000000000000000000000000000000000dEaD",
+      "maxTimeoutSeconds": 120,
+      "extra": {
+        "assetTransferMethod": "permit2",
+        "name": "Cloud AUD",
+        "decimals": 8
+      }
+    }
+  ]
+}

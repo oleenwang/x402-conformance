@@ -1,0 +1,25 @@
+name: x402 conformance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write   # required only for the SARIF upload to Code Scanning
+
+jobs:
+  x402:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: x402 conformance check
+        uses: oleenwang/x402-conformance@v1
+        with:
+          endpoint: https://their-api.com/v1/thing
+          fail-on: critical        # critical | medium | any
+          # method: POST           # default: auto (GET, then POST)
+          # upload-sarif: false    # if you do not grant security-events: write

@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "x402-conformance",
+          "version": "1.0.0",
+          "semanticVersion": "1.0.0",
+          "informationUri": "https://github.com/oleenwang/x402-conformance",
+          "rules": [
+            {
+              "id": "x402/payload_captured",
+              "name": "x402_payload_captured",
+              "shortDescription": {
+                "text": "Endpoint answers 402 with a decodable payment challenge."
+              },
+              "fullDescription": {
+                "text": "Endpoint answers 402 with a decodable payment challenge. (x402 v2 conformance check 'payload_captured')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/accepts_present",
+              "name": "x402_accepts_present",
+              "shortDescription": {
+                "text": "The challenge carries a non-empty accepts[] array."
+              },
+              "fullDescription": {
+                "text": "The challenge carries a non-empty accepts[] array. (x402 v2 conformance check 'accepts_present')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/payto_recoverable",
+              "name": "x402_payto_recoverable",
+              "shortDescription": {
+                "text": "A payTo address can be recovered from the challenge."
+              },
+              "fullDescription": {
+                "text": "A payTo address can be recovered from the challenge. (x402 v2 conformance check 'payto_recoverable')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/payto_conformant",
+              "name": "x402_payto_conformant",
+              "shortDescription": {
+                "text": "payTo sits at the canonical accepts[0].payTo key."
+              },
+              "fullDescription": {
+                "text": "payTo sits at the canonical accepts[0].payTo key. (x402 v2 conformance check 'payto_conformant')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/payto_shape",
+              "name": "x402_payto_shape",
+              "shortDescription": {
+                "text": "payTo is a well-formed address for the declared chain."
+              },
+              "fullDescription": {
+                "text": "payTo is a well-formed address for the declared chain. (x402 v2 conformance check 'payto_shape')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/price_present",
+              "name": "x402_price_present",
+              "shortDescription": {
+                "text": "An atomic price (amount or maxAmountRequired) is declared."
+              },
+              "fullDescription": {
+                "text": "An atomic price (amount or maxAmountRequired) is declared. (x402 v2 conformance check 'price_present')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/price_sane",
+              "name": "x402_price_sane",
+              "shortDescription": {
+                "text": "The atomic price is a positive integer within a sane range."
+              },
+              "fullDescription": {
+                "text": "The atomic price is a positive integer within a sane range. (x402 v2 conformance check 'price_sane')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/asset_declared",
+              "name": "x402_asset_declared",
+              "shortDescription": {
+                "text": "A well-formed token/asset address is declared."
+              },
+              "fullDescription": {
+                "text": "A well-formed token/asset address is declared. (x402 v2 conformance check 'asset_declared')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/network_caip2",
+              "name": "x402_network_caip2",
+              "shortDescription": {
+                "text": "network resolves to a CAIP-2 identifier (known aliases are mapped)."
+              },
+              "fullDescription": {
+                "text": "network resolves to a CAIP-2 identifier (known aliases are mapped). (x402 v2 conformance check 'network_caip2')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/scheme_declared",
+              "name": "x402_scheme_declared",
+              "shortDescription": {
+                "text": "A payment scheme is declared on accepts[0]."
+              },
+              "fullDescription": {
+                "text": "A payment scheme is declared on accepts[0]. (x402 v2 conformance check 'scheme_declared')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/transport_https",
+              "name": "x402_transport_https",
+              "shortDescription": {
+                "text": "The endpoint is served over HTTPS."
+              },
+              "fullDescription": {
+                "text": "The endpoint is served over HTTPS. (x402 v2 conformance check 'transport_https')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/x402_version_current",
+              "name": "x402_x402_version_current",
+              "shortDescription": {
+                "text": "The challenge declares x402Version 2."
+              },
+              "fullDescription": {
+                "text": "The challenge declares x402Version 2. (x402 v2 conformance check 'x402_version_current')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/eip712_domain_extra",
+              "name": "x402_eip712_domain_extra",
+              "shortDescription": {
+                "text": "Every EVM accepts entry carries extra.name and extra.version."
+              },
+              "fullDescription": {
+                "text": "Every EVM accepts entry carries extra.name and extra.version. (x402 v2 conformance check 'eip712_domain_extra')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            },
+            {
+              "id": "x402/version_channel_coherent",
+              "name": "x402_version_channel_coherent",
+              "shortDescription": {
+                "text": "A v2 envelope is delivered in the PAYMENT-REQUIRED header."
+              },
+              "fullDescription": {
+                "text": "A v2 envelope is delivered in the PAYMENT-REQUIRED header. (x402 v2 conformance check 'version_channel_coherent')"
+              },
+              "helpUri": "https://github.com/oleenwang/x402-conformance#the-14-checks",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "x402",
+                  "conformance",
+                  "payment-protocol"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "commandLine": "x402check.py https://api.example.com/v1/chain-telemetry",
+          "properties": {
+            "grade": "C",
+            "passed": 13,
+            "total": 14,
+            "severity": "critical"
+          }
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "x402/eip712_domain_extra",
+          "level": "error",
+          "message": {
+            "text": "x402/eip712_domain_extra failed: Every EVM accepts entry carries extra.name and extra.version. (4 EVM entries, 1 missing extra.name/version e.g. {'assetTransferMethod': 'permit2', 'name': 'Cloud AUD', 'decimals': 8})"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://api.example.com/v1/chain-telemetry"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "x402Check/v1": "https://api.example.com/v1/chain-telemetry:eip712_domain_extra"
+          },
+          "properties": {
+            "check": "eip712_domain_extra",
+            "detail": "4 EVM entries, 1 missing extra.name/version e.g. {'assetTransferMethod': 'permit2', 'name': 'Cloud AUD', 'decimals': 8}",
+            "grade": "C",
+            "httpStatus": 402
+          }
+        }
+      ],
+      "properties": {
+        "endpoint": "https://api.example.com/v1/chain-telemetry",
+        "method": "POST",
+        "grade": "C",
+        "passed": 13,
+        "total": 14,
+        "failedChecks": [
+          "eip712_domain_extra"
+        ]
+      }
+    }
+  ]
+}

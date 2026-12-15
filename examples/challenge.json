@@ -1,0 +1,31 @@
+{
+  "ok": false,
+  "x402Version": 2,
+  "error": "Payment required to access this resource",
+  "code": "payment_required",
+  "message": "Payment required to access this resource",
+  "resource": {
+    "url": "https://api.example.com/v1/text/extract",
+    "description": "Extract plain text plus document metadata from PDF, DOCX, TXT, CSV, TSV, JSON or Markdown (max 2 MiB, max 500k characters returned).",
+    "mimeType": "application/json",
+    "tags": [
+      "documents",
+      "ocr",
+      "parsing"
+    ]
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "20000",
+      "asset": "0x000000000000000000000000000000000000bEEF",
+      "payTo": "0x000000000000000000000000000000000000dEaD",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    }
+  ]
+}

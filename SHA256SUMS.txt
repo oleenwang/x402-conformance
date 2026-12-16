@@ -1,5 +1,5 @@
 # sha256 manifest - x402-conformance v1
-# generated on 2026-12-16T08:09:04+08:00
+# generated on 2026-12-16T08:11:29+08:00
 # excludes .git/, .verify/ and this manifest
 
 80bc8980ff6a8d18516d84ee7f3bb5599c4a110f278d40992cbdd0832890a71e  action.yml

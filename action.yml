@@ -46,5 +46,5 @@ outputs:
     description: 'Path of the written SARIF file (empty unless sarif-output was set).'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'index.js'

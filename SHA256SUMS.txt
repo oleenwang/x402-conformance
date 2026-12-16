@@ -1,6 +1,6 @@
 # sha256 manifest - x402-conformance v1
-# generated on 2026-12-16T08:11:29+08:00
-# excludes .git/, .verify/ and this manifest
+# covers every tracked file except this manifest
+# verify with: sha256sum -c SHA256SUMS.txt
 
 80bc8980ff6a8d18516d84ee7f3bb5599c4a110f278d40992cbdd0832890a71e  action.yml
 b68b41e9a4740f2891245351a2ef12edd27a16af09039058b5859e9a5963c4b4  .awesome-list-pr.md
@@ -8,7 +8,7 @@ b5ad295dfe9e85c6410cb2d5de3008f8eaae649c48d3d53f24c5f583a09c96a7  bin/x402-confo
 2a8b279768c25d9e36f7b7c7c9303b6cb0d59fec874821db8fa6a5f401f57f65  examples/01-single-endpoint.yml
 ff590ad159c042474bfa857a9a2b2eebc75e0d4e2a13d839ca1373c22a2557ce  examples/02-pr-gate-with-sarif.yml
 2c5ebff2557fe814d20061028c86f64ebc656ac0df13a3843aafcdee99655ec5  examples/README.md
-12281eb50a09ec37aceacbaabe2e8e59a07d6dfc2926b756366b40d12c89f502  .gen-manifest.sh
+ad08b0426cbee9bbe2731aff81ee72a4b904d797e8a3d70bb765e3ae069083e3  .gen-manifest.sh
 a0c527cf74926141ec067f6d576387c3377d0d29a6ba5a3adf4af30045a52366  .github/workflows/ci.yml
 04805b0ccb1ca299ad8737526a8556679573587c5128aba5d22d5629c0d21dde  .gitignore
 c17ca116cd315d04d5fab5f254a04c2e9380b95638c7c9e0ac330ddacdfeeff0  index.js

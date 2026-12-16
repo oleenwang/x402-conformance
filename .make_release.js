@@ -13,7 +13,7 @@ if (!repoSlug || !tag || !notesPath) {
 const body = fs.readFileSync(notesPath, 'utf8');
 const payload = {
   tag_name: tag,
-  name: 'x402 conformance check v1',
+  name: 'x402 v2 Conformance Audit v1',
   body,
   draft: false,
   prerelease: false,

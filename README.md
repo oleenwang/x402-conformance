@@ -1,4 +1,4 @@
-# x402 conformance check
+# x402 v2 Conformance Audit
 
 [![CI](https://github.com/oleenwang/x402-conformance/actions/workflows/ci.yml/badge.svg)](https://github.com/oleenwang/x402-conformance/actions/workflows/ci.yml)
 
@@ -16,7 +16,7 @@ conformance checks** against it. Failures fail your CI.
 ## Install
 
 ```yaml
-name: x402 conformance
+name: x402 conformance audit
 on: [push, pull_request]
 
 jobs:
@@ -33,6 +33,10 @@ jobs:
 That is the whole install. One `uses:` line, no setup step, no API key, no
 wallet. The action sends one unpaid request per endpoint (at most two when a
 `POST` needs a fallback) and never signs or settles a payment.
+
+The install reference is always `oleenwang/x402-conformance@v1`, whatever the
+action's display name is. The display name is `x402 v2 Conformance Audit`,
+chosen to stay unique among the actions published on GitHub Marketplace.
 
 Two copy-ready workflows are in [`examples/`](examples).
 

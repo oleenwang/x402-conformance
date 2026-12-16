@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * x402 conformance check — GitHub Action entry point.
+ * x402 v2 Conformance Audit — GitHub Action entry point.
  *
  * Reads the inputs from INPUT_* environment variables (that is how GitHub
  * passes `inputs:` to a JavaScript action), runs the 14 v2 conformance checks

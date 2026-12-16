@@ -1,4 +1,4 @@
-name: 'x402 conformance check'
+name: 'x402 v2 Conformance Audit'
 description: 'Check an x402 v2 endpoint 402 challenge: 14 conformance checks, table/JSON/SARIF output, pure Node.'
 author: 'WANG QI (oleenwang)'
 

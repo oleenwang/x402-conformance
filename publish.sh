@@ -28,7 +28,7 @@ set -eu
 REPO_SLUG="oleenwang/x402-conformance"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 TAG="${TAG:-v1}"
-RELEASE_NAME="x402 conformance check ${TAG}"
+RELEASE_NAME="x402 v2 Conformance Audit ${TAG}"
 
 if [ -z "${GH_TOKEN:-}" ]; then
   echo "error: GH_TOKEN is not set" >&2
@@ -118,7 +118,7 @@ fi
 echo "    main -> ${HEAD_SHA}"
 
 echo "==> pointing tag ${TAG} at ${HEAD_SHA}"
-git tag -fa "${TAG}" -m "x402 conformance check ${TAG}" "${HEAD_SHA}" >/dev/null
+git tag -fa "${TAG}" -m "x402 v2 Conformance Audit ${TAG}" "${HEAD_SHA}" >/dev/null
 git_auth push -q --force origin "refs/tags/${TAG}"
 echo "    tag ${TAG} pushed (force)"
 

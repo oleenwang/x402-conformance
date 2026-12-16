@@ -15,10 +15,10 @@
 set -euo pipefail
 
 UPSTREAM="xpaysh/awesome-x402"
-TITLE="Add x402 conformance check"
+TITLE="Add x402 v2 Conformance Audit"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC2016  # literal markdown, backticks must not expand
-ENTRY='- [x402 conformance check](https://github.com/oleenwang/x402-conformance) - GitHub Action that runs 14 conformance checks on the 402 challenge of an x402 v2 endpoint, covering the EIP-712 signing domain per accept, atomic pricing, CAIP-2 network ids and body-vs-header agreement. Pure Node.js with SARIF output for Code Scanning and a standalone CLI.'
+ENTRY='- [x402 v2 Conformance Audit](https://github.com/oleenwang/x402-conformance) - GitHub Action that runs 14 conformance checks on the 402 challenge of an x402 v2 endpoint, covering the EIP-712 signing domain per accept, atomic pricing, CAIP-2 network ids and body-vs-header agreement. Pure Node.js with SARIF output for Code Scanning and a standalone CLI.'
 
 WORKDIR="$(mktemp -d)"
 trap 'rm -rf "${WORKDIR}"' EXIT
@@ -91,7 +91,7 @@ print("inserted at line", idx + 1)
 PY
 
 git add README.md
-git commit -q -m "Add x402 conformance check"
+git commit -q -m "Add x402 v2 Conformance Audit"
 git push -q origin "add/x402-conformance-check"
 
 echo "==> opening the pull request"

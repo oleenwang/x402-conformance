@@ -1,8 +1,8 @@
 # sha256 manifest - x402-conformance v1
-# generated on 2026-12-16T07:55:25+08:00
+# generated on 2026-12-16T08:09:04+08:00
 # excludes .git/, .verify/ and this manifest
 
-ae30d1a87c218a6f6453a79e9bb4aae7c1f69b27acf6d3c598d80a0c4d133a47  action.yml
+80bc8980ff6a8d18516d84ee7f3bb5599c4a110f278d40992cbdd0832890a71e  action.yml
 b68b41e9a4740f2891245351a2ef12edd27a16af09039058b5859e9a5963c4b4  .awesome-list-pr.md
 b5ad295dfe9e85c6410cb2d5de3008f8eaae649c48d3d53f24c5f583a09c96a7  bin/x402-conformance.js
 2a8b279768c25d9e36f7b7c7c9303b6cb0d59fec874821db8fa6a5f401f57f65  examples/01-single-endpoint.yml
@@ -26,8 +26,8 @@ b7daf87d1a406b37ca540498b3ff61e8f817ba672d0a890df024760c9bcd0735  legacy-python/
 4f758d654105d90a00be352c6fb574a62fa1727c8c72f52be405bee17adacc06  .make_release.js
 76e78b49a5c57559ceb7623b4b0f0477a21d79ff8d53aa5d2d61cc72c205779c  package.json
 cebdac719731decc1a77bd50381140713545e60b667a6988f626d446a716f917  publish.sh
-0e9124e599a0c2e5bab3786ae62b13d43422c41d11dbd1d6f541ca4eaa66fed2  README.md
-390b65726f44575ddfe269fba6f8e2c04b78c717c6ce286674cf806c57f15aa9  .release-notes.md
+0409511a79f8b8d999b5e1d467e0e1c4dff889427c07673782fa6b52c3ce8804  README.md
+113f7d22a1dcb9325ca717f94236053455d833d2ecaf0bb0942211b26b5412cf  .release-notes.md
 cbfbeb039b8f483fd47a4d1234cb195c15b408c2b985f26937aa7fac1b5e8267  submit-awesome-list-pr.sh
 1b383d3e3cdb49b4b398dd0371fe88a0d12b3f7f5b01a6dd45a6be9c274af7dc  test/fixtures/bad-eip712-extra.challenge.json
 373b2e68fe595570135c52ae2b6e3633304febb926a4c419f751054be44d5bf8  test/fixtures/bad-eip712-extra.header.b64

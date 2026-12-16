@@ -8,7 +8,7 @@ Point it at a paid route and it makes one unpaid request, reads the
 `402 Payment Required` challenge your server returns, and runs **14
 conformance checks** against it. Failures fail your CI.
 
-- No dependencies. Pure Node.js standard library, `node20`.
+- No dependencies. Pure Node.js standard library, `node24` runtime.
 - Human-readable table in the job log, plus a Markdown summary in the job summary.
 - Optional SARIF output for GitHub Code Scanning.
 - Runs the same engine locally: `node bin/x402-conformance.js <url>`.

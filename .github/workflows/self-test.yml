@@ -21,7 +21,7 @@ jobs:
       # The action must work when consumed as `uses: owner/repo@vN`.
       - name: Run the action from this repository
         id: check
-        uses: oleenwang/x402-conformance@v1
+        uses: oleenwang/x402-conformance@v2
         with:
           endpoint: https://47.85.56.25.sslip.io/v1/text/extract
           fail-on: critical

@@ -3,7 +3,7 @@
 A zero-dependency conformance checker for **x402 v2** endpoints: one unpaid request, 14 protocol checks, SARIF output for GitHub Code Scanning, and an exit code your CI can gate on.
 
 ```yaml
-- uses: oleenwang/x402-conformance@v1
+- uses: oleenwang/x402-conformance@v2
   with:
     endpoint: https://their-api.com/v1/thing
     fail-on: critical     # critical | medium | any
@@ -28,7 +28,7 @@ jobs:
   x402:
     runs-on: ubuntu-latest
     steps:
-      - uses: oleenwang/x402-conformance@v1
+      - uses: oleenwang/x402-conformance@v2
         with:
           endpoint: https://their-api.com/v1/thing
           fail-on: critical
@@ -149,6 +149,21 @@ The 14 ids and predicates were ported line-by-line from the 14-check scorer behi
 public x402 index (`grade` A/B/C, `passed`/`total`, failed ids) so a result here is directly
 comparable with the index. `eip712_domain_extra` is omitted from the denominator when the
 endpoint has no EVM route, exactly as the index does.
+
+### `v1` or `v2`?
+
+Use **`v2`** — it is this implementation, and its verdicts match the public index.
+
+`v1` is the earlier Node.js implementation. It still works and still gates your CI, but it
+does not always agree with the index: it additionally enforces checks the index does not
+score (`extra_no_forbidden`, `bazaar_extension`, `max_timeout`), and it reads
+`eip712_domain_extra` strictly — it fails an endpoint whose `extra` carries any key beyond
+`name` and `version`, while the index only requires those two to be present and non-empty.
+Run against the same 12 recorded responses, the two disagreed on 8, including endpoints the
+index grades **A**. On `v2` the same 12 observations produced identical verdicts to the
+index, 12 out of 12.
+
+If you already depend on `v1`, nothing breaks — it is untouched and still published.
 
 ## Limitations
 

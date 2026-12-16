@@ -2,10 +2,11 @@
 # -*- coding: utf-8 -*-
 """x402check.py — zero-dependency conformance checker for x402 v2 endpoints.
 
-The 14 check ids and their pass/fail logic are a direct port of the scoring
-code behind our public x402 index and our paid endpoint audit. Nothing is
-invented here: every check below exists in that scorer with the same name and
-the same predicate.
+The 14 check ids and their pass/fail logic are a direct port of the scorer
+behind our public x402 index (GET /x402-index.json -> methodology.check_scale),
+the same scale that produced the 108-row index snapshot. Nothing is invented
+here: every check below exists in that scorer with the same name and the same
+predicate.
 
   #   id                       what it verifies
   1   payload_captured         402 + a parseable challenge payload

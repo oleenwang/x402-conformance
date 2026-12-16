@@ -72,12 +72,19 @@ GIT_CONFIG_GLOBAL="${TMP_DIR}/gitconfig"
 export GIT_CONFIG_GLOBAL
 
 echo "==> fetching remote main"
-if git_auth fetch -q origin main; then
-  REMOTE_MAIN_SHA="$(git rev-parse origin/main)"
-  echo "    remote main: ${REMOTE_MAIN_SHA}"
-else
-  REMOTE_MAIN_SHA=""
-  echo "    remote main does not exist yet"
+REMOTE_MAIN_SHA=""
+for attempt in 1 2 3 4 5; do
+  if git_auth fetch -q origin main; then
+    REMOTE_MAIN_SHA="$(git rev-parse origin/main)"
+    echo "    remote main: ${REMOTE_MAIN_SHA}"
+    break
+  fi
+  echo "    fetch attempt ${attempt} failed (transient TLS); retrying"
+  sleep 4
+done
+if [ -z "${REMOTE_MAIN_SHA}" ]; then
+  echo "error: could not fetch remote main after 5 attempts" >&2
+  exit 3
 fi
 
 echo "==> pushing main to ${REPO_SLUG}"
@@ -104,10 +111,11 @@ git_auth push -q --force origin "refs/tags/${TAG}"
 echo "    tag ${TAG} pushed"
 
 echo "==> creating or updating the release"
-python3 - "${REPO_DIR}/.release-notes.md" > "${TMP_DIR}/release.json" <<'PY'
+python3 - "${REPO_DIR}/.release-notes.md" "${TAG}" > "${TMP_DIR}/release.json" <<'PY'
 import json, sys
 body = open(sys.argv[1], encoding="utf-8").read()
-json.dump({"tag_name": "v2", "name": "x402 v2 Conformance Check v2", "body": body,
+tag = sys.argv[2]
+json.dump({"tag_name": tag, "name": f"x402 v2 Conformance Check {tag}", "body": body,
            "draft": False, "prerelease": False}, sys.stdout)
 PY
 

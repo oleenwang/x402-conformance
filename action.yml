@@ -54,6 +54,11 @@ outputs:
 runs:
   using: 'composite'
   steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
     - name: Validate inputs
       shell: bash
       env:
@@ -126,7 +131,7 @@ runs:
       # optional permission, not a conformance failure: keep the job verdict
       # driven by the check step, and report the upload error as a warning.
       continue-on-error: true
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: ${{ inputs.sarif-file }}
         category: x402-conformance

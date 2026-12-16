@@ -1,0 +1,61 @@
+name: self-test
+
+# Runs this action against the publisher's own live x402 v2 endpoint, on a real
+# GitHub runner. If this job goes red the action itself is broken.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  run-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The action must work when consumed as `uses: owner/repo@vN`.
+      - name: Run the action from this repository
+        id: check
+        uses: oleenwang/x402-conformance@v1
+        with:
+          endpoint: https://47.85.56.25.sslip.io/v1/text/extract
+          fail-on: critical
+
+      - name: Assert the action reported a pass
+        env:
+          GRADE: ${{ steps.check.outputs.grade }}
+          PASSED: ${{ steps.check.outputs.passed }}
+          TOTAL: ${{ steps.check.outputs.total }}
+          SEVERITY: ${{ steps.check.outputs.severity }}
+        run: |
+          echo "grade=${GRADE} passed=${PASSED}/${TOTAL} severity=${SEVERITY}"
+          test "${GRADE}" = "A" || { echo "::error::expected grade A, got ${GRADE}"; exit 1; }
+          test "${PASSED}" = "${TOTAL}" || { echo "::error::expected all checks to pass"; exit 1; }
+          test "${SEVERITY}" = "pass" || { echo "::error::expected severity pass, got ${SEVERITY}"; exit 1; }
+
+      - name: Assert the SARIF is valid and complete
+        run: |
+          python3 - <<'PY'
+          import json
+          with open("x402-conformance.sarif", encoding="utf-8") as fh:
+              doc = json.load(fh)
+          assert doc["version"] == "2.1.0", doc["version"]
+          run = doc["runs"][0]
+          rules = run["tool"]["driver"]["rules"]
+          assert len(rules) == 14, len(rules)
+          ids = {r["id"] for r in rules}
+          expected = {
+              "x402/payload_captured", "x402/accepts_present", "x402/payto_recoverable",
+              "x402/payto_conformant", "x402/payto_shape", "x402/price_present",
+              "x402/price_sane", "x402/asset_declared", "x402/network_caip2",
+              "x402/scheme_declared", "x402/transport_https", "x402/x402_version_current",
+              "x402/eip712_domain_extra", "x402/version_channel_coherent",
+          }
+          assert ids == expected, sorted(ids ^ expected)
+          print("SARIF ok:", len(rules), "rules,", len(run.get("results", [])), "results")
+          PY

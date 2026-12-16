@@ -1,30 +1,150 @@
 {
-  "ok": false,
   "x402Version": 2,
-  "error": "Payment required to access this resource",
-  "code": "payment_required",
-  "message": "Payment required to access this resource",
+  "error": "PAYMENT-SIGNATURE header is required",
   "resource": {
-    "url": "https://api.example.com/v1/text/extract",
-    "description": "Extract plain text plus document metadata from PDF, DOCX, TXT, CSV, TSV, JSON or Markdown (max 2 MiB, max 500k characters returned).",
+    "url": "https://api.example.com/robin-attalla-cairo-egypt/7226",
     "mimeType": "application/json",
-    "tags": [
-      "documents",
-      "ocr",
-      "parsing"
-    ]
+    "description": "Sample service 17."
   },
   "accepts": [
     {
       "scheme": "exact",
       "network": "eip155:8453",
-      "amount": "20000",
-      "asset": "0x000000000000000000000000000000000000bEEF",
-      "payTo": "0x000000000000000000000000000000000000dEaD",
-      "maxTimeoutSeconds": 60,
+      "amount": "10000",
+      "asset": "0x94256a85fc1e8415cc2765d4b73ff1276b64f46d",
+      "payTo": "0x27f041cc2b1e1b4caf7ae9d0d7664f27ef0ac221",
+      "maxTimeoutSeconds": 300,
       "extra": {
         "name": "USD Coin",
-        "version": "2"
+        "symbol": "USDC",
+        "version": "2",
+        "assetTransferMethod": "eip3009",
+        "merchantHandle": "REDACTED-85cece321550802a"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "amount": "10000",
+      "asset": "tz18nDT6voxEAFQdTkscRq",
+      "payTo": "subpKLEN7P9HFjfsvVGDe5",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USDC",
+        "symbol": "USDC",
+        "paymentFlow": "legacy_on_chain",
+        "legacyNetwork": "solana",
+        "decimals": 6,
+        "merchantHandle": "REDACTED-9dde9a0ddb090b97"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "amount": "10000",
+      "asset": "qi6hvja62E549z5ymQuZMB",
+      "payTo": "9Bc8xFSvKZF7vRJbPV1fAu",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USDT",
+        "symbol": "USDT",
+        "paymentFlow": "legacy_on_chain",
+        "legacyNetwork": "solana",
+        "decimals": 6,
+        "merchantHandle": "REDACTED-e36b2b48b1eb2390"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "amount": "10000",
+      "asset": "Svqrrxp18eVZ15K1WebvSS",
+      "payTo": "y4iokwyyHSxqMfytGU8Cp2",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "PayPal USD",
+        "symbol": "PYUSD",
+        "paymentFlow": "legacy_on_chain",
+        "legacyNetwork": "solana",
+        "decimals": 6,
+        "merchantHandle": "REDACTED-77ddffb1d4d89c01"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "tron:0x2b6653dc",
+      "amount": "10000",
+      "asset": "867U6iMHHVsGHMFtY9eQfU",
+      "payTo": "NPw5xN8VioSQkZXQ6t1EgQ",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USDC",
+        "symbol": "USDC",
+        "paymentFlow": "legacy_on_chain",
+        "legacyNetwork": "tron",
+        "decimals": 6,
+        "merchantHandle": "REDACTED-391fe4b8057d4a2e"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "tron:0x2b6653dc",
+      "amount": "10000",
+      "asset": "iVS7cv48jhjrLY4EayBKYf",
+      "payTo": "dGLwvVW6J55vZmGt5WtGoq",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USDT",
+        "symbol": "USDT",
+        "paymentFlow": "legacy_on_chain",
+        "legacyNetwork": "tron",
+        "decimals": 6,
+        "merchantHandle": "REDACTED-7e7b9591cf74c6c6"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:1",
+      "amount": "10000",
+      "asset": "0x5a9df4de41b95d5ad3b298874dc0c070ccf94e30",
+      "payTo": "0xb0da43ddc3332418ae0a2f2d90d6758d2f025eed",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "version": "2",
+        "assetTransferMethod": "eip3009",
+        "merchantHandle": "REDACTED-d546d72858a13138"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:1",
+      "amount": "10000",
+      "asset": "0x395aa6231e4d0640c3daf2a566b838830f68c321",
+      "payTo": "0xa8b53c357b0ef1b37923cab4bb1f81852d436bfc",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "PayPal USD",
+        "symbol": "PYUSD",
+        "version": "1",
+        "assetTransferMethod": "eip3009",
+        "merchantHandle": "REDACTED-f33b62327f55652d"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:42161",
+      "amount": "10000",
+      "asset": "0xd651d02b564e2060d67110079f026c8db4ee04e8",
+      "payTo": "0x7656504798a7096f69d1ee437fa40f8b248eb570",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "PayPal USD",
+        "symbol": "PYUSD",
+        "version": "1",
+        "assetTransferMethod": "eip3009",
+        "merchantHandle": "REDACTED-f8a37470e4cd838b"
       }
     }
   ]

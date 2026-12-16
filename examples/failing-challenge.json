@@ -2,17 +2,49 @@
   "x402Version": 2,
   "error": "Payment required",
   "resource": {
-    "url": "https://api.example.com/v1/chain-telemetry",
-    "description": "Chain telemetry for a list of addresses.",
-    "mimeType": "application/json"
+    "url": "https://api.example.com/x/dev-wallet/dev/1",
+    "description": "Sample service 18.",
+    "mimeType": "application/json",
+    "serviceName": "Sample service 17.",
+    "tags": [
+      "dev-wallet",
+      "creator",
+      "token-safety",
+      "base",
+      "robinhood-chain"
+    ],
+    "iconUrl": "https://api.example.com/apple-icon.png"
   },
   "accepts": [
     {
       "scheme": "exact",
+      "network": "eip155:4663",
+      "amount": "30000",
+      "asset": "0x6eb0ec593f41435e15031cfeab112cc24af08ef8",
+      "payTo": "0x3203f75439bbf32f5268641af06b165a0e85a061",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "Global Dollar",
+        "version": "1"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:4663",
+      "amount": "216000000000000000000",
+      "asset": "0xef4a71b299d718e29cd545c1dd87085c14f5bded",
+      "payTo": "0xda98aef551cf35156abe1e7b7f097b3624acdab2",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "assetTransferMethod": "permit2"
+      }
+    },
+    {
+      "scheme": "exact",
       "network": "eip155:8453",
-      "amount": "5000",
-      "asset": "0x000000000000000000000000000000000000bEEF",
-      "payTo": "0x000000000000000000000000000000000000dEaD",
+      "amount": "30000",
+      "asset": "0x5cc386d024fa1a5b053386bbb3bdfdc4b349dfeb",
+      "payTo": "0xe6ae5c65616cd19d5ab5a9836edead071499a067",
       "maxTimeoutSeconds": 300,
       "extra": {
         "name": "USD Coin",
@@ -20,40 +52,18 @@
       }
     },
     {
-      "scheme": "exact",
-      "network": "eip155:137",
-      "amount": "5000",
-      "asset": "0x000000000000000000000000000000000000bEEF",
-      "payTo": "0x000000000000000000000000000000000000dEaD",
-      "maxTimeoutSeconds": 300,
+      "scheme": "gloam-cashout",
+      "network": "eip155:4663",
+      "amount": "30641",
+      "asset": "0x4e5d37978747bca9b4afc39210dff1d2632dc06b",
+      "payTo": "0xe0057b203268811444cc448523faed843f9c8fb4",
+      "maxTimeoutSeconds": 600,
       "extra": {
-        "name": "USD Coin",
-        "version": "2"
-      }
-    },
-    {
-      "scheme": "exact",
-      "network": "eip155:42161",
-      "amount": "5000",
-      "asset": "0x000000000000000000000000000000000000bEEF",
-      "payTo": "0x000000000000000000000000000000000000dEaD",
-      "maxTimeoutSeconds": 300,
-      "extra": {
-        "name": "USD Coin",
-        "version": "2"
-      }
-    },
-    {
-      "scheme": "exact",
-      "network": "eip155:137",
-      "amount": "750000",
-      "asset": "0x000000000000000000000000000000000000bEEF",
-      "payTo": "0x000000000000000000000000000000000000dEaD",
-      "maxTimeoutSeconds": 120,
-      "extra": {
-        "assetTransferMethod": "permit2",
-        "name": "Cloud AUD",
-        "decimals": 8
+        "quoteId": "REDACTED-beaae1903fba80e6",
+        "vault": "REDACTED-c653f4e6177c2b42",
+        "price": "30000",
+        "feeBps": 50,
+        "header": "REDACTED-8a51c4d4bc78377e"
       }
     }
   ]

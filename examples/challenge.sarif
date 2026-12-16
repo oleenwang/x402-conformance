@@ -310,7 +310,7 @@
       "invocations": [
         {
           "executionSuccessful": true,
-          "commandLine": "x402check.py https://api.example.com/v1/text/extract",
+          "commandLine": "x402check.py https://api.example.com/robin-attalla-cairo-egypt/7226",
           "properties": {
             "grade": "A",
             "passed": 14,
@@ -321,7 +321,7 @@
       ],
       "results": [],
       "properties": {
-        "endpoint": "https://api.example.com/v1/text/extract",
+        "endpoint": "https://api.example.com/robin-attalla-cairo-egypt/7226",
         "method": "GET",
         "grade": "A",
         "passed": 14,

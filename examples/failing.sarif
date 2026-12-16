@@ -310,7 +310,7 @@
       "invocations": [
         {
           "executionSuccessful": true,
-          "commandLine": "x402check.py https://api.example.com/v1/chain-telemetry",
+          "commandLine": "x402check.py https://api.example.com/x/dev-wallet/dev/1",
           "properties": {
             "grade": "C",
             "passed": 13,
@@ -324,13 +324,13 @@
           "ruleId": "x402/eip712_domain_extra",
           "level": "error",
           "message": {
-            "text": "x402/eip712_domain_extra failed: Every EVM accepts entry carries extra.name and extra.version. (4 EVM entries, 1 missing extra.name/version e.g. {'assetTransferMethod': 'permit2', 'name': 'Cloud AUD', 'decimals': 8})"
+            "text": "x402/eip712_domain_extra failed: Every EVM accepts entry carries extra.name and extra.version. (4 EVM entries, 2 missing extra.name/version e.g. {'assetTransferMethod': 'permit2'})"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "https://api.example.com/v1/chain-telemetry"
+                  "uri": "https://api.example.com/x/dev-wallet/dev/1"
                 },
                 "region": {
                   "startLine": 1
@@ -339,19 +339,19 @@
             }
           ],
           "partialFingerprints": {
-            "x402Check/v1": "https://api.example.com/v1/chain-telemetry:eip712_domain_extra"
+            "x402Check/v1": "https://api.example.com/x/dev-wallet/dev/1:eip712_domain_extra"
           },
           "properties": {
             "check": "eip712_domain_extra",
-            "detail": "4 EVM entries, 1 missing extra.name/version e.g. {'assetTransferMethod': 'permit2', 'name': 'Cloud AUD', 'decimals': 8}",
+            "detail": "4 EVM entries, 2 missing extra.name/version e.g. {'assetTransferMethod': 'permit2'}",
             "grade": "C",
             "httpStatus": 402
           }
         }
       ],
       "properties": {
-        "endpoint": "https://api.example.com/v1/chain-telemetry",
-        "method": "POST",
+        "endpoint": "https://api.example.com/x/dev-wallet/dev/1",
+        "method": "GET",
         "grade": "C",
         "passed": 13,
         "total": 14,

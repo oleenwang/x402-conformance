@@ -375,7 +375,7 @@ def evaluate(url, obs, method):
     else:
         severity = "critical"
 
-    return {"url": url, "method": method, "http_status": http_status, "status": "ok",
+    return {"url": url, "method": method, "http_status": http_status, "status": "online",
             "grade": grade, "passed": passed, "total": total, "failed": failed,
             "checks": checks, "severity": severity, "elapsed": obs.get("elapsed"),
             "challenge_summary": {
@@ -391,7 +391,7 @@ def evaluate(url, obs, method):
 # ------------------------------------------------------------------ outputs
 def cta_line(result):
     n = len(result.get("failed") or [])
-    if result.get("status") != "ok" or n == 0:
+    if result.get("status") != "online" or n == 0:
         return ""
     return ("%d check%s failed. Want the exact fix for each one? "
             "Full audit report, $49 -> POST %s" % (n, "" if n == 1 else "s", AUDIT_URL))
@@ -423,7 +423,7 @@ def render_text(result):
 
 def render_markdown(result):
     lines = []
-    if result["status"] == "ok":
+    if result["status"] == "online":
         lines.append("## x402 conformance: %d/%d checks passed (grade %s)" % (
             result["passed"], result["total"], result["grade"]))
     else:
@@ -501,7 +501,7 @@ def build_sarif(result):
         })
 
     invocation = {
-        "executionSuccessful": result["status"] == "ok",
+        "executionSuccessful": result["status"] == "online",
         "commandLine": "x402check.py %s" % result["url"],
         "properties": {"grade": result.get("grade"), "passed": result.get("passed"),
                        "total": result.get("total"), "severity": result.get("severity")},
@@ -586,7 +586,7 @@ def main(argv=None):
             fh.write("\n")
 
     failed = result.get("failed") or []
-    if result["status"] != "ok":
+    if result["status"] != "online":
         blocking = True
     elif not failed:
         blocking = False

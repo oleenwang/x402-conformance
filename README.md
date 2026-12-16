@@ -111,15 +111,17 @@ HTTP 402  grade A  14/14 checks passed  severity pass
   14  version_channel_coherent PASS  header carries x402Version=2
 ```
 
-A real failure we saw in the field — one `accepts` entry has `name` but no `version`
-(`examples/failing-challenge.json`, addresses redacted):
+A real failure we saw in the field — two of the four `accepts` entries are on an EVM chain
+but carry no `extra.name`/`extra.version`, so the EIP-712 signing domain a payer needs does
+not exist for them (`examples/failing-challenge.json`, a real captured envelope with the
+addresses replaced by shape-valid placeholders):
 
 ```
-$ python3 x402check.py https://api.example.com/v1/chain-telemetry --method POST
-x402 conformance  https://api.example.com/v1/chain-telemetry  [POST]
+$ python3 x402check.py https://api.example.com/x/dev-wallet/dev/1
+x402 conformance  https://api.example.com/x/dev-wallet/dev/1  [GET]
 HTTP 402  grade C  13/14 checks passed  severity critical
 
-  13  eip712_domain_extra      FAIL  4 EVM entries, 1 missing extra.name/version e.g. {'assetTransferMethod': 'permit2', 'name': 'Cloud AUD', 'decimals': 8}
+  13  eip712_domain_extra      FAIL  4 EVM entries, 2 missing extra.name/version e.g. {'assetTransferMethod': 'permit2'}
   ...
 
 1 check failed. Want the exact fix for each one? Full audit report, $49 -> POST https://47.85.56.25.sslip.io/v1/audit/endpoint

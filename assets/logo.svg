@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="x402 conformance check">
+  <rect x="0" y="0" width="512" height="512" rx="90" fill="#0B1A3D"/>
+  <text x="256" y="200" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="170" font-weight="700" fill="#FFFFFF">402</text>
+  <polygon points="256,255 385,377 256,490 127,377" fill="none" stroke="#3DDBA8" stroke-width="13" stroke-linejoin="round"/>
+  <polyline points="221,364 250,398 300,323" fill="none" stroke="#3DDBA8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="470" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#78C8FF">conformance</text>
+</svg>

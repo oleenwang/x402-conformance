@@ -1,3 +1,8 @@
+<!-- x402-conformance-logo -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/oleenwang/x402-conformance/main/assets/logo.png" alt="x402 conformance check" width="160">
+</p>
+
 # x402-conformance
 
 A zero-dependency conformance checker for **x402 v2** endpoints: one unpaid request, 14 protocol checks, SARIF output for GitHub Code Scanning, and an exit code your CI can gate on.

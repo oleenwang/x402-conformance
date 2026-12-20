@@ -7,6 +7,8 @@
 
 A zero-dependency conformance checker for **x402 v2** endpoints: one unpaid request, 14 protocol checks, SARIF output for GitHub Code Scanning, and an exit code your CI can gate on.
 
+**Hosted free checker:** https://47.85.56.25.sslip.io/x402-check/ — paste an endpoint URL and get the 14 unpaid checks with fix hints (no signup, no wallet). A paid **x402 Seller Fix Kit** ($9 USDC launch price) with a CLI checker, 20-item checklist, guide and copy-paste 402 fix templates is at https://47.85.56.25.sslip.io/shop/.
+
 ```yaml
 - uses: oleenwang/x402-conformance@v2
   with:
